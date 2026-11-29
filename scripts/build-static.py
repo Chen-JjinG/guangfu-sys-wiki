@@ -17,6 +17,7 @@ NAV_GROUPS = [
         ("快速上手", "start/quick-start.html"),
         ("登录与两端", "start/login.html"),
         ("角色与权限", "start/roles.html"),
+        ("给分公司新增人员", "start/add-branch-user.html"),
     ]),
     ("业主与商机", [
         ("业主管理", "owner/owner.html"),
