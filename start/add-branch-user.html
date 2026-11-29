@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>给分公司新增人员 · 国华光伏建设管理系统</title>
+  <meta name="description" content="国华光伏建设管理系统使用说明：电脑端与现场端各模块的操作指南">
+  <link rel="icon" href="../images/logo.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="">
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <img src="../images/logo.svg" alt="国华光伏标志">
+      <span>国华光伏 <span class="full">使用说明</span></span>
+    </a>
+    <button type="button" class="header-search" data-open-search>搜索 <kbd>Ctrl K</kbd></button>
+    <button type="button" class="hamburger" aria-label="打开目录"><span></span></button>
+  </header>
+  <div class="sidebar-mask"></div>
+  <div class="layout">
+    <aside class="sidebar" aria-label="站点目录"><div class="sidebar-group open"><button type="button" class="sidebar-title">开始<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../start/overview.html">总体说明</a><a href="../start/quick-start.html">快速上手</a><a href="../start/login.html">登录与两端</a><a href="../start/roles.html">角色与权限</a><a href="../start/add-branch-user.html" class="active">给分公司新增人员</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">业主与商机<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../owner/owner.html">业主管理</a><a href="../owner/opportunity.html">商机初勘</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">勘察与签约<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../survey/survey.html">电站勘察</a><a href="../survey/subsidy.html">业主补贴</a><a href="../survey/contract.html">合同签约</a><a href="../survey/filing.html">备案登记</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">设计与开工准备<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../design/design.html">电站设计</a><a href="../design/archive.html">电站建档</a><a href="../design/stock.html">电站备货</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">安装施工<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../install/dispatch.html">派工与安全打卡</a><a href="../install/pick.html">工程领料</a><a href="../install/review.html">施工复核</a><a href="../install/bracket.html">支架报装</a><a href="../install/electric.html">电气报装</a><a href="../install/meter.html">电表安装</a><a href="../install/selfcheck.html">完工自检</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">产权与消缺<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../property/property.html">产权证明</a><a href="../property/defect.html">消缺工单</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">审核与工单<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../audit/audit.html">审核中心</a><a href="../audit/workorder.html">工单中心</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">系统设置<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../settings/approval.html">审批设置</a><a href="../settings/brand.html">现场端品牌</a><a href="../settings/org.html">组织与安装队</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">附录<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../appendix/tips.html">常见提示</a><a href="../appendix/dropdowns.html">业务下拉项说明</a><a href="../appendix/not-open.html">当前未开放的能力</a><a href="../appendix/station.html">电站查询（简要）</a></div></div></aside>
+    <div class="content-wrap">
+      <main class="content"><h1 id="给分公司新增人员">给分公司新增人员</h1>
+<p>本文说明如何在电脑端为分公司新增人员，并把人员归属到对应分公司、分配角色。角色本身的含义和数据范围见 <a href="../start/roles.html">角色与权限</a>。</p>
+<h2 id="谁来操作">谁来操作</h2>
+<p>由已授权的管理员在电脑端操作，通常是系统管理员或超级管理员。不具备用户、部门管理权限的账号，在菜单中看不到这些入口。</p>
+<h2 id="从哪里进入">从哪里进入</h2>
+<p>登录电脑端后，从左侧菜单进入：</p>
+<ol><li>「系统管理 → 部门管理」：确认或新建分公司部门。</li><li>「系统管理 → 用户管理」：新增用户，并把「归属部门」选为该分公司。</li><li>在用户列表的操作中点「分配角色」，为该人员选择岗位角色。</li></ol>
+<p>若还需要限定某个角色在分配时能选到哪些角色，请到「系统管理 → 角色管理」打开「菜单权限」，在「用户管理」下的「设置用户角色」中勾选。具体步骤见 <a href="../start/roles.html">角色与权限</a> 中的「可分配的角色范围」。超级管理员不受这一范围限制。</p>
+<h2 id="示例">示例</h2>
+<p>下文以「某区域」新增一名开发经理「某某某」为例。正式环境请换成实际的分公司（或区域）名称和人员信息。</p>
+<table><thead><tr><th>项目</th><th>示例</th></tr></thead><tbody><tr><td>上级部门</td><td>国华总部</td></tr><tr><td>分公司或区域</td><td>某区域</td></tr><tr><td>用户昵称</td><td>某某某</td></tr><tr><td>用户名称</td><td>xxx2</td></tr><tr><td>手机号码</td><td>13800000000</td></tr><tr><td>角色</td><td>开发经理</td></tr></tbody></table>
+<p>登录密码由管理员自行设定并交给本人保管，本文不记录密码。</p>
+<h2 id="第一步：确认或新建分公司部门">第一步：确认或新建分公司部门</h2>
+<p>打开「系统管理 → 部门管理」，在部门树中找到「国华总部」。若目标区域或分公司已经在其下，可跳过新建，直接进入下一步。</p>
+<p><img class="shot" src="../images/pc-dept-list.png" alt="部门管理中展开国华总部，查看已有分公司"></p>
+<p class="caption">图：部门管理。先确认目标分公司是否已经在「国华总部」下。</p>
+<p>如果还没有该分公司，点「新增」，按下面填写后点「确定」：</p>
+<ul><li><strong>上级部门</strong>：国华总部</li><li><strong>部门名称</strong>：某区域</li><li><strong>显示排序</strong>：可按需要填写（本例为 4）</li><li><strong>状态</strong>：开启</li><li>负责人、联系电话、邮箱可以先不填</li></ul>
+<p><img class="shot" src="../images/pc-dept-create.png" alt="新增部门：上级选择国华总部，名称为某区域"></p>
+<p class="caption">图：新增分公司部门。上级部门请选择「国华总部」。</p>
+<p>保存后，部门列表中「国华总部」下应出现「某区域」。</p>
+<p><img class="shot" src="../images/pc-dept-list-after.png" alt="部门列表中已出现某区域"></p>
+<p class="caption">图：新建完成后的部门树，「某区域」已挂在「国华总部」下。</p>
+<h2 id="第二步：新增用户并归属到分公司">第二步：新增用户并归属到分公司</h2>
+<p>打开「系统管理 → 用户管理」。左侧是部门树，右侧是用户列表。可先在左侧点选「某区域」，再点「新增」。</p>
+<p><img class="shot" src="../images/pc-user-list.png" alt="用户管理页面，左侧部门树选中某区域，右侧点新增"></p>
+<p class="caption">图：用户管理。先选中目标分公司，再点「新增」。</p>
+<p>在「新增用户」窗口中填写：</p>
+<ul><li><strong>用户昵称</strong>：某某某（必填）</li><li><strong>归属部门</strong>：某区域（必填，在树中展开「国华总部」后选择）</li><li><strong>用户名称</strong>：xxx2（必填，用于登录；只能由数字和字母组成）</li><li><strong>用户密码</strong>：由管理员设定（必填，自行保管，不要写进说明或发给无关人员）</li><li><strong>手机号码</strong>：13800000000（建议填写，便于联系和查找；正式环境请填实际号码）</li><li>邮箱、岗位、备注可以先不填；性别按实际情况选择，也可不选</li></ul>
+<p>点「确定」保存。此窗口只创建账号和部门归属，还不会指定角色。</p>
+<p><img class="shot" src="../images/pc-user-create.png" alt="新增用户窗口，归属部门为某区域"></p>
+<p class="caption">图：新增用户。请把「归属部门」选为对应的分公司，不要选到总部或其他分公司。</p>
+<p>保存后，在左侧点「某区域」，或用用户名称「xxx2」搜索，列表中应能看到「某某某」。</p>
+<p><img class="shot" src="../images/pc-user-list-after.png" alt="用户列表中已出现某某某，部门为某区域"></p>
+<p class="caption">图：用户已创建，部门显示为「某区域」。此时尚未分配角色。</p>
+<p>归属部门会影响该人员按角色数据范围能看到的电站和单据。例如开发经理的数据范围是「仅本人」，分公司经理是「本部门及以下」。部门选错时，即使角色正确，也可能看不到本分公司的数据。</p>
+<h2 id="第三步：为用户分配角色">第三步：为用户分配角色</h2>
+<p>在用户列表中找到「某某某」，在该行的操作里点「分配角色」。</p>
+<p><img class="shot" src="../images/pc-user-assign-entry.png" alt="用户行内操作中的分配角色"></p>
+<p class="caption">图：在用户列表的操作中选择「分配角色」。</p>
+<p>在「分配角色」窗口中，「用户名称」「用户昵称」是只读的，用于确认当前人员。在「角色」下拉框中勾选「开发经理」，然后点「确定」。一名人员可以同时拥有多个角色，按实际岗位勾选即可。</p>
+<p><img class="shot" src="../images/pc-user-assign-role.png" alt="分配角色窗口，为某某某选择开发经理"></p>
+<p class="caption">图：为用户勾选角色。本例选择「开发经理」。</p>
+<p>保存后，该人员即可使用自己的账号登录电脑端或现场端，看到与角色相符的菜单和数据范围。若刚刚分配了新角色却看不到相应入口，请让对方退出后再登录。</p>
+<p><img class="shot" src="../images/pc-user-assign-done.png" alt="分配完成后，可再打开分配角色窗口确认已勾选开发经理"></p>
+<p class="caption">图：再次打开「分配角色」，确认「开发经理」已选中。</p>
+<h2 id="注意事项">注意事项</h2>
+<ul><li>请把人员归到实际所在的分公司，不要归到总部或其他分公司，以免数据范围不符合预期。</li><li>「新增用户」和「分配角色」是两步，创建账号后还需要再分配角色，否则对方登录后可能看不到业务菜单。</li><li>超级管理员为用户分配角色时，下拉框显示全部角色。若由分公司经理等角色代为分配，需要先在「角色管理 → 菜单权限」中配置「设置用户角色」，下拉框才只显示允许分配的角色，详见 <a href="../start/roles.html">角色与权限</a>。</li><li>不要在沟通材料和本说明中写入登录密码。请把登录账号和密码单独交给本人保管。</li></ul><nav class="pager"><a class="prev" href="../start/roles.html"><span class="label">上一页</span>角色与权限</a><a class="next" href="../owner/owner.html"><span class="label">下一页</span>业主管理</a></nav>
+        <p class="site-footer">国华光伏建设管理系统 · 使用说明（按当前演示环境整理）<br>操作以线上实际界面为准</p>
+      </main>
+    </div>
+    <nav class="toc" aria-label="本页目录"><h2>本页目录</h2><a class="l2" href="#谁来操作">谁来操作</a><a class="l2" href="#从哪里进入">从哪里进入</a><a class="l2" href="#示例">示例</a><a class="l2" href="#第一步：确认或新建分公司部门">第一步：确认或新建分公司部门</a><a class="l2" href="#第二步：新增用户并归属到分公司">第二步：新增用户并归属到分公司</a><a class="l2" href="#第三步：为用户分配角色">第三步：为用户分配角色</a><a class="l2" href="#注意事项">注意事项</a></nav>
+  </div>
+  <div class="search-mask" role="dialog" aria-label="搜索">
+    <div class="search-box">
+      <input class="search-input" type="search" placeholder="搜索使用说明…" autocomplete="off">
+      <div class="search-results"><div class="search-hint">输入关键词，例如「派工」「电表」「勘察」。</div></div>
+    </div>
+  </div>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>
