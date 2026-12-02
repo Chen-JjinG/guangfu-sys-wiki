@@ -14,53 +14,46 @@ OUT_ROOT = ROOT
 NAV_GROUPS = [
     ("开始", [
         ("总体说明", "start/overview.html"),
-        ("快速上手", "start/quick-start.html"),
-        ("登录与两端", "start/login.html"),
-        ("角色与权限", "start/roles.html"),
-        ("给分公司新增人员", "start/add-branch-user.html"),
+        ("登录与账号", "start/login.html"),
+    ]),
+    ("组织与配置", [
+        ("组织部门与用户", "settings/org.html"),
+        ("业务字典", "settings/dict.html"),
+        ("现场端品牌与轮播", "settings/brand.html"),
+        ("现场端「我的」", "settings/mine.html"),
+        ("审批设置", "settings/approval.html"),
     ]),
     ("业主与商机", [
-        ("业主管理", "owner/owner.html"),
+        ("业主登记", "owner/owner.html"),
         ("商机初勘", "owner/opportunity.html"),
     ]),
     ("勘察与签约", [
         ("电站勘察", "survey/survey.html"),
         ("业主补贴", "survey/subsidy.html"),
-        ("合同签约", "survey/contract.html"),
+        ("电站签约", "survey/contract.html"),
         ("备案登记", "survey/filing.html"),
     ]),
-    ("设计与开工准备", [
+    ("设计与发货", [
         ("电站设计", "design/design.html"),
         ("电站建档", "design/archive.html"),
-        ("电站备货", "design/stock.html"),
+        ("备货发货", "design/stock.html"),
     ]),
     ("安装施工", [
-        ("派工与安全打卡", "install/dispatch.html"),
+        ("安装队派工", "install/dispatch.html"),
         ("工程领料", "install/pick.html"),
         ("施工复核", "install/review.html"),
-        ("支架报装", "install/bracket.html"),
-        ("电气报装", "install/electric.html"),
+        ("安全打卡", "install/safety.html"),
+        ("支架完工", "install/bracket.html"),
+        ("电气完工", "install/electric.html"),
         ("电表安装", "install/meter.html"),
-        ("完工自检", "install/selfcheck.html"),
     ]),
     ("产权与消缺", [
         ("产权证明", "property/property.html"),
         ("消缺工单", "property/defect.html"),
     ]),
-    ("审核与工单", [
+    ("待办", [
         ("审核中心", "audit/audit.html"),
         ("工单中心", "audit/workorder.html"),
-    ]),
-    ("系统设置", [
-        ("审批设置", "settings/approval.html"),
-        ("现场端品牌", "settings/brand.html"),
-        ("组织与安装队", "settings/org.html"),
-    ]),
-    ("附录", [
-        ("常见提示", "appendix/tips.html"),
-        ("业务下拉项说明", "appendix/dropdowns.html"),
-        ("当前未开放的能力", "appendix/not-open.html"),
-        ("电站查询（简要）", "appendix/station.html"),
     ]),
 ]
 
@@ -69,67 +62,6 @@ for _, items in NAV_GROUPS:
     FLAT_PAGES.extend(items)
 
 MD_BY_OUT = {out: MD_ROOT / out.replace(".html", ".md") for _, out in FLAT_PAGES}
-
-FLOW_SVG = '''<div class="flow" role="img" aria-label="主流程：从商机初勘到电表安装">
-<svg viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c45c26"/>
-    </marker>
-  </defs>
-  <style>
-    .n { fill:#fff; stroke:#c45c26; stroke-width:1.4; rx:6; }
-    .t { fill:#213547; font-size:13px; text-anchor:middle; dominant-baseline:middle; }
-    .e { stroke:#c45c26; stroke-width:1.5; fill:none; marker-end:url(#arr); }
-  </style>
-  <rect class="n" x="40" y="16" width="120" height="36" rx="6"/>
-  <text class="t" x="100" y="35">商机初勘</text>
-  <rect class="n" x="240" y="16" width="120" height="36" rx="6"/>
-  <text class="t" x="300" y="35">电站勘察</text>
-  <rect class="n" x="160" y="96" width="120" height="36" rx="6"/>
-  <text class="t" x="220" y="115">业主补贴</text>
-  <rect class="n" x="360" y="96" width="120" height="36" rx="6"/>
-  <text class="t" x="420" y="115">合同签约</text>
-  <rect class="n" x="160" y="176" width="120" height="36" rx="6"/>
-  <text class="t" x="220" y="195">备案登记</text>
-  <rect class="n" x="360" y="176" width="120" height="36" rx="6"/>
-  <text class="t" x="420" y="195">电站设计</text>
-  <rect class="n" x="260" y="256" width="120" height="36" rx="6"/>
-  <text class="t" x="320" y="275">电站建档</text>
-  <rect class="n" x="160" y="336" width="120" height="36" rx="6"/>
-  <text class="t" x="220" y="355">电站备货</text>
-  <rect class="n" x="360" y="336" width="120" height="36" rx="6"/>
-  <text class="t" x="420" y="355">安装队派工</text>
-  <rect class="n" x="160" y="416" width="120" height="36" rx="6"/>
-  <text class="t" x="220" y="435">工程领料</text>
-  <rect class="n" x="360" y="416" width="120" height="36" rx="6"/>
-  <text class="t" x="420" y="435">施工复核</text>
-  <rect class="n" x="40" y="476" width="120" height="36" rx="6"/>
-  <text class="t" x="100" y="495">支架报装</text>
-  <rect class="n" x="240" y="476" width="120" height="36" rx="6"/>
-  <text class="t" x="300" y="495">电气报装</text>
-  <rect class="n" x="500" y="476" width="120" height="36" rx="6"/>
-  <text class="t" x="560" y="495">电表安装</text>
-  <path class="e" d="M160 34 H236"/>
-  <path class="e" d="M300 52 V80 H220 V94"/>
-  <path class="e" d="M300 52 V80 H420 V94"/>
-  <path class="e" d="M220 132 V174"/>
-  <path class="e" d="M420 132 V174"/>
-  <path class="e" d="M220 212 V236 H320 V254"/>
-  <path class="e" d="M420 212 V236 H320"/>
-  <path class="e" d="M320 292 V314 H220 V334"/>
-  <path class="e" d="M320 292 V314 H420 V334"/>
-  <path class="e" d="M220 372 V414"/>
-  <path class="e" d="M420 372 V414"/>
-  <path class="e" d="M220 452 V466 H100 V476"/>
-  <path class="e" d="M220 452 V466 H300 V476"/>
-  <path class="e" d="M420 452 V466 H300"/>
-  <path class="e" d="M420 452 V466 H560 V476"/>
-  <path class="e" d="M160 494 H236"/>
-  <path class="e" d="M360 494 H496"/>
-</svg>
-</div>'''
-
 
 def esc(text: str) -> str:
     return html.escape(text, quote=True)
@@ -287,12 +219,13 @@ def md_to_html(src: str, page: str) -> tuple[str, list[tuple[int, str, str]]]:
         end = text.find("\n---\n", 4)
         if end != -1:
             text = text[end + 5:]
-    text = re.sub(
-        r"```mermaid\n.*?```",
-        lambda m: "\n\n<!--FLOW-->\n\n",
-        text,
-        flags=re.S,
-    )
+    mermaid_blocks: list[str] = []
+
+    def stash_mermaid(match: re.Match[str]) -> str:
+        mermaid_blocks.append(match.group(1).strip("\n"))
+        return f"\n\n<!--MERMAID:{len(mermaid_blocks) - 1}-->\n\n"
+
+    text = re.sub(r"```mermaid\n(.*?)```", stash_mermaid, text, flags=re.S)
     lines = text.split("\n")
     out: list[str] = []
     toc: list[tuple[int, str, str]] = []
@@ -308,8 +241,14 @@ def md_to_html(src: str, page: str) -> tuple[str, list[tuple[int, str, str]]]:
 
     while i < len(lines):
         line = lines[i]
-        if line.strip() == "<!--FLOW-->":
-            out.append(FLOW_SVG)
+        mermaid_mark = re.fullmatch(r"<!--MERMAID:(\d+)-->", line.strip())
+        if mermaid_mark:
+            code = mermaid_blocks[int(mermaid_mark.group(1))]
+            out.append(
+                '<div class="mermaid-wrap"><pre class="mermaid">'
+                + esc(code)
+                + "</pre></div>"
+            )
             i += 1
             continue
         if line.startswith("::: "):
@@ -405,13 +344,8 @@ def sidebar_html(page: str) -> str:
                 open_cls = " open"
             cls = ' class="active"' if href == page else ""
             lis.append(f'<a href="{esc(rel_to(page, href))}"{cls}>{esc(title)}</a>')
-        # 开始 / 业主与商机 default open if nothing in group is current? keep current group + 开始 + 业主
-        if group in ("开始", "业主与商机") and not open_cls:
-            # keep 开始 open on home; otherwise only current
-            if page in ("index.html", "404.html") or group == "开始" and page.startswith("start/"):
-                open_cls = " open"
-            if page == "index.html" and group in ("开始", "业主与商机"):
-                open_cls = " open"
+        if page in ("index.html", "404.html") and group in ("开始", "业主与商机"):
+            open_cls = " open"
         chunks.append(
             f'<div class="sidebar-group{open_cls}">'
             f'<button type="button" class="sidebar-title">{esc(group)}'
@@ -497,25 +431,25 @@ def shell(page: str, title: str, body: str, toc: str, extra_class: str = "") -> 
 
 def home_body(page: str) -> str:
     note = md_to_html(
-        "请先阅读 [总体说明](/start/overview.html)，其中包含系统介绍、主流程和角色分工。左侧目录可以展开或收起，右上角可以搜索，每一页右侧是本页目录。",
+        "文中的张三、李四、王五、赵六，以及 A省A市B县、示例能源、示例安装队，都是虚拟示例，用来对照界面。请先看 [总体说明](/start/overview.html)，再从左侧目录进入各模块。",
         page,
     )[0]
     return f"""
 <section class="home-hero">
   <div>
     <h1>国华光伏建设管理系统<br>使用说明</h1>
-    <p class="lead">户用分布式光伏从线索、勘察、签约到施工、装表的操作手册。电脑端适合审核、查询和集中办理，现场端适合登记、定位、拍照和提交。两端共用同一套账号和数据。</p>
+    <p class="lead">从业主登记、商机初勘、勘察签约，做到设计、建档、备货、派工和施工装表。电脑端用来审核和集中办理，现场端用来登记、定位和拍照。两端共用同一套账号和数据。</p>
     <div class="home-actions">
       <a class="btn btn-brand" href="{esc(rel_to(page, 'start/overview.html'))}">总体说明</a>
-      <a class="btn btn-alt" href="{esc(rel_to(page, 'start/login.html'))}">登录与两端</a>
+      <a class="btn btn-alt" href="{esc(rel_to(page, 'start/login.html'))}">登录与账号</a>
     </div>
   </div>
   <img class="home-logo" src="{esc(rel_to(page, 'images/logo.svg'))}" alt="国华光伏标志">
 </section>
 <section class="features">
-  <article class="feature"><h2>电脑端</h2><p>审核中心、电站查询、审批设置和现场端品牌配置，以及各业务单据的集中办理。演示地址见「登录与两端」。</p></article>
-  <article class="feature"><h2>现场端</h2><p>现场端是用手机浏览器打开的 H5 页面（也可编译为小程序）。底部导航为「首页」「应用」「我的」。业务入口在「应用」的「开发/交付」分类中。</p></article>
-  <article class="feature"><h2>按角色办理</h2><p>开发经理、现勘员、设计师、项目经理、仓储、安装队负责人和审核员各有菜单和数据范围。没有写权限时只能查看，不能保存或提交。</p></article>
+  <article class="feature"><h2>电脑端</h2><p>首页按模块进入单据。审核、组织、字典、品牌和审批在电脑端办理。</p></article>
+  <article class="feature"><h2>现场端</h2><p>用手机浏览器打开。底部是「首页」「应用」「我的」。业务入口在「应用」的「开发/交付」里，能看到哪些入口取决于岗位。</p></article>
+  <article class="feature"><h2>按岗位交接</h2><p>开发经理、现勘员、设计师、项目经理、仓储、安装队负责人和审核员各办一段。上一张单通过后，下一张单才会出现。</p></article>
 </section>
 {note}
 """

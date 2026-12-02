@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>现场端「我的」 · 国华光伏建设管理系统</title>
+  <meta name="description" content="国华光伏建设管理系统使用说明：电脑端与现场端各模块的操作指南">
+  <link rel="icon" href="../images/logo.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="">
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <img src="../images/logo.svg" alt="国华光伏标志">
+      <span>国华光伏 <span class="full">使用说明</span></span>
+    </a>
+    <button type="button" class="header-search" data-open-search>搜索 <kbd>Ctrl K</kbd></button>
+    <button type="button" class="hamburger" aria-label="打开目录"><span></span></button>
+  </header>
+  <div class="sidebar-mask"></div>
+  <div class="layout">
+    <aside class="sidebar" aria-label="站点目录"><div class="sidebar-group"><button type="button" class="sidebar-title">开始<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../start/overview.html">总体说明</a><a href="../start/login.html">登录与账号</a></div></div><div class="sidebar-group open"><button type="button" class="sidebar-title">组织与配置<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../settings/org.html">组织部门与用户</a><a href="../settings/dict.html">业务字典</a><a href="../settings/brand.html">现场端品牌与轮播</a><a href="../settings/mine.html" class="active">现场端「我的」</a><a href="../settings/approval.html">审批设置</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">业主与商机<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../owner/owner.html">业主登记</a><a href="../owner/opportunity.html">商机初勘</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">勘察与签约<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../survey/survey.html">电站勘察</a><a href="../survey/subsidy.html">业主补贴</a><a href="../survey/contract.html">电站签约</a><a href="../survey/filing.html">备案登记</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">设计与发货<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../design/design.html">电站设计</a><a href="../design/archive.html">电站建档</a><a href="../design/stock.html">备货发货</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">安装施工<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../install/dispatch.html">安装队派工</a><a href="../install/pick.html">工程领料</a><a href="../install/review.html">施工复核</a><a href="../install/safety.html">安全打卡</a><a href="../install/bracket.html">支架完工</a><a href="../install/electric.html">电气完工</a><a href="../install/meter.html">电表安装</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">产权与消缺<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../property/property.html">产权证明</a><a href="../property/defect.html">消缺工单</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">待办<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../audit/audit.html">审核中心</a><a href="../audit/workorder.html">工单中心</a></div></div></aside>
+    <div class="content-wrap">
+      <main class="content"><h1 id="现场端「我的」">现场端「我的」</h1>
+<p>现场端底部的「我的」，用来确认当前登录人，修改密码，或退出登录。页面顶部的名称和标志，来自电脑端的 <a href="../settings/brand.html">系统名称与标志</a>。</p>
+<div class="mermaid-wrap"><pre class="mermaid">flowchart TD
+  A[&quot;使用岗位账号登录现场端&quot;] --&gt; B[&quot;打开底部「我的」&quot;]
+  B --&gt; C[&quot;核对当前登录人&quot;]
+  C --&gt; D[&quot;修改密码或退出登录&quot;]</pre></div>
+<p>开发经理登录后，这里显示的名称是「国华光伏建设管理系统」。姓名、手机号由管理员在用户管理里维护。</p>
+<p><img class="shot" src="../images/guide/h5-mine.png" alt="现场端我的页面，当前为开发经理"></p>
+<p class="caption">图：开发经理账号下的「我的」。可以修改密码或退出登录。</p>
+<div class="custom-block tip"><p class="custom-block-title">关键点</p><p>换人使用同一台手机时，先退出再登录。退出后，首页待办和应用入口都会换成新账号自己的岗位。</p></div><nav class="pager"><a class="prev" href="../settings/brand.html"><span class="label">上一页</span>现场端品牌与轮播</a><a class="next" href="../settings/approval.html"><span class="label">下一页</span>审批设置</a></nav>
+        <p class="site-footer">国华光伏建设管理系统 · 使用说明（按当前演示环境整理）<br>操作以线上实际界面为准</p>
+      </main>
+    </div>
+    
+  </div>
+  <div class="search-mask" role="dialog" aria-label="搜索">
+    <div class="search-box">
+      <input class="search-input" type="search" placeholder="搜索使用说明…" autocomplete="off">
+      <div class="search-results"><div class="search-hint">输入关键词，例如「派工」「电表」「勘察」。</div></div>
+    </div>
+  </div>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

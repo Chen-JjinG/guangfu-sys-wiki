@@ -127,6 +127,44 @@
     });
   }
 
+  var mermaidNodes = doc.querySelectorAll(".mermaid");
+  if (mermaidNodes.length && window.mermaid) {
+    renderMermaid();
+  } else if (mermaidNodes.length) {
+    var mermaidScript = doc.createElement("script");
+    mermaidScript.src = relAsset("mermaid.min.js");
+    mermaidScript.onload = renderMermaid;
+    doc.body.appendChild(mermaidScript);
+  }
+
+  function renderMermaid() {
+    if (!window.mermaid) return;
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      theme: "base",
+      fontFamily: '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif',
+      flowchart: { curve: "basis", padding: 14, htmlLabels: true, nodeSpacing: 28, rankSpacing: 36 },
+      themeVariables: {
+        fontFamily: '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif',
+        fontSize: "14px",
+        primaryColor: "#f8efe9",
+        primaryTextColor: "#213547",
+        primaryBorderColor: "#c45c26",
+        secondaryColor: "#f6f6f7",
+        tertiaryColor: "#ffffff",
+        lineColor: "#c45c26",
+        textColor: "#213547",
+        mainBkg: "#f8efe9",
+        nodeBorder: "#c45c26",
+        clusterBkg: "#ffffff",
+        titleColor: "#213547",
+        edgeLabelBackground: "#ffffff"
+      }
+    });
+    window.mermaid.run({ nodes: [].slice.call(mermaidNodes) });
+  }
+
   var indexScript = doc.createElement("script");
   indexScript.src = relAsset("search-index.js");
   indexScript.onload = function () { if (input && maskSearch && maskSearch.classList.contains("open")) renderSearch(input.value); };
