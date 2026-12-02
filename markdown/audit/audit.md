@@ -14,13 +14,13 @@ flowchart TD
 
 审核员登录后，待办里是李四的商机初勘，来源编号 ST202612020002，状态为待审核。行内可以详情、通过、驳回、查看流程。
 
-![审核员的审核中心，李四商机初勘待审核](../images/guide/desktop-audit-lisi.png)
+![审核员的审核中心，李四商机初勘待审核](../images/guide/desktop-wikiaudit-todo-lisi-opportunity.png)
 
 *图：审核员的待我审核。这一条就是李四 ST202612020002。*
 
 管理员打开审核中心，待办里也是这一条。
 
-![管理员的审核中心，同样是李四的商机初勘](../images/guide/desktop-audit-admin.png)
+![管理员的审核中心，同样是李四的商机初勘](../images/guide/desktop-admin-audit-center.png)
 
 *图：管理员看到的待办与审核员相同，仍是李四这张待审核的初勘。*
 

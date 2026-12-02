@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>部门管理 · 国华光伏建设管理系统</title>
+  <meta name="description" content="国华光伏建设管理系统使用说明：电脑端与现场端各模块的操作指南">
+  <link rel="icon" href="../images/logo.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="">
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <img src="../images/logo.svg" alt="国华光伏标志">
+      <span>国华光伏 <span class="full">使用说明</span></span>
+    </a>
+    <button type="button" class="header-search" data-open-search>搜索 <kbd>Ctrl K</kbd></button>
+    <button type="button" class="hamburger" aria-label="打开目录"><span></span></button>
+  </header>
+  <div class="sidebar-mask"></div>
+  <div class="layout">
+    <aside class="sidebar" aria-label="站点目录"><div class="sidebar-group"><button type="button" class="sidebar-title">开始<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../start/overview.html">总体说明</a><a href="../start/login.html">登录与账号</a></div></div><div class="sidebar-group open"><button type="button" class="sidebar-title">组织与配置<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../settings/dept.html" class="active">部门管理</a><a href="../settings/user.html">用户管理</a><a href="../settings/dict.html">业务字典</a><a href="../settings/brand.html">现场端品牌与轮播</a><a href="../settings/mine.html">现场端「我的」</a><a href="../settings/approval.html">审批设置</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">业主与商机<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../owner/owner.html">业主登记</a><a href="../owner/opportunity.html">商机初勘</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">勘察与签约<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../survey/survey.html">电站勘察</a><a href="../survey/subsidy.html">业主补贴</a><a href="../survey/contract.html">电站签约</a><a href="../survey/filing.html">备案登记</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">设计与发货<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../design/design.html">电站设计</a><a href="../design/archive.html">电站建档</a><a href="../design/stock.html">备货发货</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">安装施工<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../install/dispatch.html">安装队派工</a><a href="../install/pick.html">工程领料</a><a href="../install/review.html">施工复核</a><a href="../install/safety.html">安全打卡</a><a href="../install/bracket.html">支架完工</a><a href="../install/electric.html">电气完工</a><a href="../install/meter.html">电表安装</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">产权与消缺<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../property/property.html">产权证明</a><a href="../property/defect.html">消缺工单</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-title">待办<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg></button><div class="sidebar-items"><a href="../audit/audit.html">审核中心</a><a href="../audit/workorder.html">工单中心</a></div></div></aside>
+    <div class="content-wrap">
+      <main class="content"><h1 id="部门管理">部门管理</h1>
+<p>部门用来挂组织层级。新建时先选上级部门，保存后出现在该上级下面。</p>
+<div class="mermaid-wrap"><pre class="mermaid">flowchart TD
+  A[&quot;系统管理打开部门管理&quot;] --&gt; B[&quot;点新增&quot;]
+  B --&gt; C[&quot;选择上级部门&quot;]
+  C --&gt; D[&quot;填写部门名称、显示排序和状态&quot;]
+  D --&gt; E[&quot;确定后挂在该上级下面&quot;]</pre></div>
+<p>电脑端从「系统管理 → 部门管理」进入。列表现有国华总部、A省分公司、B省分公司，状态都是开启。国华总部的负责人是国华管理员。</p>
+<p><img class="shot" src="../images/guide/desktop-dept-list.png" alt="部门列表，国华总部及两个分公司均为开启"></p>
+<p class="caption">图：部门列表。国华总部下面是 A省分公司和 B省分公司。</p>
+<p>点「新增」。带红星的是上级部门、部门名称、显示排序、状态。负责人、联系电话、邮箱可以后填。上级部门下拉里能看到顶级部门、国华总部、A省分公司、B省分公司。</p>
+<p><img class="shot" src="../images/guide/desktop-dept-create-form.png" alt="新增部门，上级部门下拉已打开"></p>
+<p class="caption">图：新增部门。先在上级部门里选择要挂在哪一级下面。</p>
+<p>改已有部门时，同样改上级。编辑 A省分公司时，上级部门是国华总部，部门名称是 A省分公司，显示排序是 1，状态是开启。</p>
+<p><img class="shot" src="../images/guide/desktop-dept-a-edit.png" alt="编辑 A省分公司，上级部门为国华总部"></p>
+<p class="caption">图：编辑 A省分公司，上级部门选的是国华总部。</p>
+<div class="custom-block tip"><p class="custom-block-title">关键点</p><p>先把部门挂好，再到用户管理里给账号选归属部门。上级部门决定它出现在谁下面。</p></div><nav class="pager"><a class="prev" href="../start/login.html"><span class="label">上一页</span>登录与账号</a><a class="next" href="../settings/user.html"><span class="label">下一页</span>用户管理</a></nav>
+        <p class="site-footer">国华光伏建设管理系统 · 使用说明（按当前演示环境整理）<br>操作以线上实际界面为准</p>
+      </main>
+    </div>
+    
+  </div>
+  <div class="search-mask" role="dialog" aria-label="搜索">
+    <div class="search-box">
+      <input class="search-input" type="search" placeholder="搜索使用说明…" autocomplete="off">
+      <div class="search-results"><div class="search-hint">输入关键词，例如「派工」「电表」「勘察」。</div></div>
+    </div>
+  </div>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

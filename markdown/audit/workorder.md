@@ -15,7 +15,7 @@ flowchart TD
 
 开发经理的待办是王五的商机初勘，工单号 ST202612020001，状态为待提交。开启节点和提交节点都是手工新建，处理人是开发经理。
 
-![开发经理的工单中心，王五商机初勘待提交](../images/guide/desktop-workorder-wangwu.png)
+![开发经理的工单中心，王五商机初勘待提交](../images/guide/desktop-wikisales-todo-wangwu-opportunity.png)
 
 *图：开发经理的待我处理。王五这张初勘还没提交，所以从这里就能进。*
 
@@ -23,7 +23,7 @@ flowchart TD
 
 现勘员的待办是赵六的电站勘察，工单号 SU202612020001，状态为待勘察。开启节点是商机初勘，处理人是现勘员。
 
-![现勘员的工单中心，赵六电站勘察待勘察](../images/guide/desktop-workorder-zhaoliu.png)
+![现勘员的工单中心，赵六电站勘察待勘察](../images/guide/desktop-wikisurvey-todo-zhaoliu-survey.png)
 
 *图：现勘员的待我处理。这张勘察单由赵六的初勘审核通过后自动生成。*
 
@@ -31,7 +31,7 @@ flowchart TD
 
 换一个账号，列表里就是这个人自己要办的单。点「详情」进入业务单据。
 
-![工单中心待我处理](../images/guide/desktop-workorder-admin.png)
+![工单中心待我处理](../images/guide/desktop-admin-workorder-center.png)
 
 *图：工单中心「待我处理」。列表随登录账号变化，点详情进入对应单据。*
 

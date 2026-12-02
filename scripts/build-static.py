@@ -17,7 +17,8 @@ NAV_GROUPS = [
         ("登录与账号", "start/login.html"),
     ]),
     ("组织与配置", [
-        ("组织部门与用户", "settings/org.html"),
+        ("部门管理", "settings/dept.html"),
+        ("用户管理", "settings/user.html"),
         ("业务字典", "settings/dict.html"),
         ("现场端品牌与轮播", "settings/brand.html"),
         ("现场端「我的」", "settings/mine.html"),
