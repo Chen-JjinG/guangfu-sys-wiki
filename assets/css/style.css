@@ -278,9 +278,35 @@ code {
   border: 1px solid var(--line);
 }
 .custom-block.warning { background: #fff7ed; border-color: #fdba74; }
+.custom-block.tip { background: var(--brand-soft); border-color: #e7cbbd; }
 .custom-block .custom-block-title { font-weight: 700; margin: 0 0 6px; }
+.custom-block p:last-child { margin-bottom: 0; }
 
 /* Flowchart */
+.mermaid-wrap {
+  margin: 16px 0 24px;
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fafafa;
+  overflow-x: auto;
+}
+.mermaid-wrap pre.mermaid {
+  margin: 0;
+  background: transparent;
+  border: 0;
+  white-space: pre-wrap;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.mermaid-wrap .mermaid svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
 .flow {
   margin: 16px 0 24px;
   padding: 16px;

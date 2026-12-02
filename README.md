@@ -12,7 +12,7 @@
 2. 打开仓库 Settings → Pages。
 3. Source 选择 **Deploy from a branch**。
 4. Branch 选择 `main`，文件夹选择 `/ (root)`。
-5. 保存后，网站地址为：<https://chen-jjing.github.io/guangfu-sys-wiki/>
+5. 保存后，按 Pages 给出的地址访问。
 
 不需要启用 GitHub Actions 来构建。第一次打开 Pages 后通常等待一两分钟即可访问。
 
@@ -30,21 +30,15 @@
 
 ### 本机预览
 
-用任意静态文件服务在仓库根目录启动即可，例如：
-
-```bash
-python3 -m http.server 4173
-```
-
-然后打开 <http://127.0.0.1:4173/>。也可以直接双击 `index.html`（搜索在 `file://` 下也可使用）。
+在仓库根目录启动任意静态文件服务，或直接用浏览器打开 `index.html`。搜索在本地文件方式下也可以使用。
 
 ## 目录说明
 
 | 路径 | 用途 |
 | --- | --- |
 | `index.html` 以及 `start/`、`owner/` 等目录中的 `.html` | 已生成、可直接发布的页面 |
-| `assets/css/style.css`、`assets/js/` | 样式、侧栏与搜索脚本 |
-| `images/` | 页面配图和标志 |
+| `assets/css/style.css`、`assets/js/` | 样式、侧栏、搜索，以及页面内流程图脚本 |
+| `images/` | 页面配图和标志。业务截图在 `images/guide/`，均为虚拟示例 |
 | `markdown/` | 正文的 Markdown 源文件，方便以后修改 |
 | `scripts/build-static.py` | 可选：修改 Markdown 后，在本机用 Python 3 重新生成 HTML（标准库即可，不必安装依赖） |
 
