@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MD_ROOT = ROOT / "markdown"
 OUT_ROOT = ROOT
 
-NAV_GROUPS = [('开始与岗位准备', [('总体说明', 'start/overview.html'), ('快速上手', 'start/quick-start.html'), ('登录与两端', 'start/login.html'), ('角色与权限', 'start/roles.html'), ('给分公司新增人员', 'start/add-branch-user.html')]), ('01 业主与商机', [('业主管理', 'owner/owner.html'), ('商机初勘', 'owner/opportunity.html')]), ('02 勘察、补贴和签约', [('电站勘察', 'survey/survey.html'), ('业主补贴', 'survey/subsidy.html'), ('备案登记', 'survey/filing.html'), ('电站签约', 'survey/contract.html'), ('电站设计', 'design/design.html')]), ('03 建档及施工准备', [('电站建档', 'design/archive.html'), ('电站备货', 'design/stock.html'), ('安装队派工', 'install/dispatch.html'), ('工程领料', 'install/pick.html')]), ('04 施工与报装', [('施工复核', 'install/review.html'), ('安全打卡', 'install/safety.html'), ('支架报装', 'install/bracket.html'), ('电气报装', 'install/electric.html'), ('完工自检', 'install/selfcheck.html')]), ('05 装表与并网', [('电表安装', 'install/meter.html'), ('并网登记', 'install/grid.html')]), ('业务旁路与异常处理', [('产权证明', 'property/property.html'), ('消缺工单', 'property/defect.html'), ('电站变更', 'property/change.html'), ('电站暂停与恢复', 'property/pause.html')]), ('审核与日常工作', [('审核中心', 'audit/audit.html'), ('工单中心', 'audit/workorder.html'), ('电站查询', 'appendix/station.html'), ('渠道商统计', 'appendix/channel.html')]), ('系统管理', [('审批设置', 'settings/approval.html'), ('现场端品牌', 'settings/brand.html'), ('组织与安装队', 'settings/org.html'), ('定位服务配置', 'settings/location.html'), ('表单必填配置', 'settings/form-required.html'), ('业务字典', 'settings/business-dict.html'), ('现场端首页轮播', 'settings/banner.html')]), ('附录', [('常见提示', 'appendix/tips.html'), ('业务下拉项说明', 'appendix/dropdowns.html'), ('能力边界', 'appendix/not-open.html')])]
+NAV_GROUPS = [('开始与岗位准备', [('总体说明', 'start/overview.html'), ('快速上手', 'start/quick-start.html'), ('登录与两端', 'start/login.html'), ('角色与权限', 'start/roles.html'), ('给分公司新增人员', 'start/add-branch-user.html')]), ('01 业主与商机', [('业主管理', 'owner/owner.html'), ('商机初勘', 'owner/opportunity.html')]), ('02 勘察、补贴和签约', [('电站勘察', 'survey/survey.html'), ('业主补贴', 'survey/subsidy.html'), ('备案登记', 'survey/filing.html'), ('电站签约', 'survey/contract.html'), ('电站设计', 'design/design.html')]), ('03 建档及施工准备', [('电站建档', 'design/archive.html'), ('电站备货', 'design/stock.html'), ('安装队派工', 'install/dispatch.html'), ('工程领料', 'install/pick.html')]), ('04 施工与报装', [('施工复核', 'install/review.html'), ('安全打卡', 'install/safety.html'), ('支架报装', 'install/bracket.html'), ('电气报装', 'install/electric.html'), ('完工自检', 'install/selfcheck.html')]), ('05 装表与并网', [('电表安装', 'install/meter.html'), ('并网登记', 'install/grid.html')]), ('业务旁路与异常处理', [('产权证明', 'property/property.html'), ('消缺工单', 'property/defect.html'), ('电站变更', 'property/change.html'), ('电站暂停与恢复', 'property/pause.html')]), ('审核与日常工作', [('审核中心', 'audit/audit.html'), ('工单中心', 'audit/workorder.html'), ('电站查询', 'appendix/station.html'), ('渠道商统计', 'appendix/channel.html')]), ('系统管理', [('审批设置', 'settings/approval.html'), ('现场端品牌', 'settings/brand.html'), ('组织与安装队', 'settings/org.html'), ('定位服务配置', 'settings/location.html'), ('表单必填配置', 'settings/form-required.html'), ('业务字典', 'settings/business-dict.html'), ('现场端首页轮播', 'settings/banner.html')]), ('附录', [('常见提示', 'appendix/tips.html'), ('业务下拉项说明', 'appendix/dropdowns.html'), ('功能使用提示', 'appendix/not-open.html')])]
 
 FLAT_PAGES: list[tuple[str, str]] = []
 for _, items in NAV_GROUPS:
@@ -260,11 +260,12 @@ def md_to_html(src: str, page: str) -> tuple[str, list[tuple[int, str, str]]]:
             out.append("<ul>" + "".join(f"<li>{inline(it, page)}</li>" for it in items) + "</ul>")
             continue
         if re.match(r"^\s*\d+\.\s+", line):
+            start = int(re.match(r"^\s*(\d+)\.\s+", line).group(1))
             items = []
             while i < len(lines) and re.match(r"^\s*\d+\.\s+", lines[i]):
                 items.append(re.sub(r"^\s*\d+\.\s+", "", lines[i]))
                 i += 1
-            out.append("<ol>" + "".join(f"<li>{inline(it, page)}</li>" for it in items) + "</ol>")
+            out.append(f'<ol start="{start}">' + "".join(f"<li>{inline(it, page)}</li>" for it in items) + "</ol>")
             continue
         if line.strip() == "---" or line.strip() == "***":
             out.append("<hr>")
@@ -369,7 +370,7 @@ def shell(page: str, title: str, body: str, toc: str, extra_class: str = "") -> 
     <aside class="sidebar" aria-label="站点目录">{sidebar_html(page)}</aside>
     <div class="content-wrap">
       <main class="content">{body}{pager_html(page)}
-        <p class="site-footer">国华光伏建设管理系统 · 使用说明（按当前演示环境整理）<br>操作以线上实际界面为准</p>
+        <p class="site-footer">国华光伏建设管理系统 · 使用手册<br>请按本人岗位权限办理相应业务</p>
       </main>
     </div>
     {toc}
@@ -388,26 +389,37 @@ def shell(page: str, title: str, body: str, toc: str, extra_class: str = "") -> 
 
 def home_body(page: str) -> str:
     note = md_to_html(
-        "请先阅读 [总体说明](/start/overview.html)，其中包含系统介绍、主流程和角色分工。左侧目录可以展开或收起，右上角可以搜索，每一页右侧是本页目录。",
+        "首次使用建议先阅读 [快速上手](/start/quick-start.html)。您也可以使用左侧业务目录或右上角搜索查找所需操作。",
         page,
     )[0]
+    role_items = [
+        ("开发经理", "业主登记、商机初勘、签约备案", "owner/owner.html"),
+        ("现勘人员", "电站勘察与现场资料", "survey/survey.html"),
+        ("设计与项目管理", "设计接单、建档、施工准备", "design/design.html"),
+        ("仓储人员", "电站备货、物料交接", "design/stock.html"),
+        ("安装队负责人", "派工、领料、施工与报装", "install/dispatch.html"),
+        ("审核人员", "待办审核及审批记录", "audit/audit.html"),
+        ("系统管理员", "人员、组织、角色与审批配置", "start/add-branch-user.html"),
+    ]
+    roles = "".join(f'<a class="role-link" href="{esc(rel_to(page, path))}"><strong>{esc(name)}</strong><span>{esc(desc)}</span></a>' for name, desc, path in role_items)
     return f"""
 <section class="home-hero">
   <div>
     <h1>国华光伏建设管理系统<br>使用说明</h1>
-    <p class="lead">户用分布式光伏从业主与线索到施工、装表、并网的业务手册（待实际截图复核草稿）。电脑端适合审核、查询和集中办理，现场端适合登记、定位、拍照和提交。两端共用同一套账号和数据。</p>
+    <p class="lead">本手册介绍户用分布式光伏项目从业主登记、商机开发、电站勘察到施工、装表及并网登记的操作方法。电脑端与移动现场端共用账号及业务数据，您可按业务阶段或岗位查阅对应章节。</p>
     <div class="home-actions">
-      <a class="btn btn-brand" href="{esc(rel_to(page, 'start/overview.html'))}">总体说明</a>
-      <a class="btn btn-alt" href="{esc(rel_to(page, 'start/login.html'))}">登录与两端</a>
+      <a class="btn btn-brand" href="{esc(rel_to(page, 'start/overview.html'))}">查看业务流程</a>
+      <a class="btn btn-alt" href="{esc(rel_to(page, 'start/login.html'))}">登录与快速上手</a>
     </div>
   </div>
   <img class="home-logo" src="{esc(rel_to(page, 'images/logo.svg'))}" alt="国华光伏标志">
 </section>
 <section class="features">
-  <article class="feature"><h2>电脑端</h2><p>审核中心、电站查询、审批设置和现场端品牌配置，以及各业务单据的集中办理。演示地址见「登录与两端」。</p></article>
-  <article class="feature"><h2>现场端</h2><p>现场端是用手机浏览器打开的 H5 页面（也可编译为小程序）。底部导航为「首页」「应用」「我的」。业务入口在「应用」的「开发/交付」分类中。</p></article>
-  <article class="feature"><h2>按角色办理</h2><p>开发经理、现勘员、设计师、项目经理、仓储、安装队负责人和审核员各有菜单和数据范围。没有写权限时只能查看，不能保存或提交。</p></article>
+  <article class="feature"><h2>电脑端</h2><p>集中办理业务单据、审核、台账查询、人员及基础信息维护。<br><a href="{esc(rel_to(page, 'start/login.html'))}">查看电脑端登录与操作</a></p></article>
+  <article class="feature"><h2>现场端</h2><p>通过手机浏览器登录，办理现场勘察、施工、拍照取证和工单提交。<br><a href="{esc(rel_to(page, 'start/login.html'))}">查看移动现场端操作</a></p></article>
+  <article class="feature"><h2>按角色办理</h2><p>按岗位处理分配的业务与待办，确保各业务阶段顺利交接。<br><a href="{esc(rel_to(page, 'start/roles.html'))}">查看岗位与权限</a></p></article>
 </section>
+<section class="role-section"><h2>按岗位查阅</h2><p>选择您的工作岗位，进入相应业务操作指南。</p><div class="role-grid">{roles}</div></section>
 {note}
 """
 
