@@ -8,6 +8,8 @@
 
 1. 搜索对应电站，选择可编辑的电气报装单据。
 2. 找到「竣工自检报告 PDF」附件栏，选择已完成的报告文件。
+![电脑端竣工自检报告附件栏](/images/screenshots/revision-selfcheck-pc-pdf-control.png)
+
 3. 核对其他报装资料，点击「保存」或「提交」。
 
 ## 移动现场端操作

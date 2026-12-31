@@ -8,7 +8,11 @@
 
 1. 在部门树中找到组织所在的上级部门及目标分公司。已有部门可直接使用。
 2. 如需新增，点击「新增」，选择上级部门，填写部门名称、显示排序及启用状态；根据需要选择负责人，维护联系电话和邮箱。
+![部门新增：选择上级部门并填写名称](/images/screenshots/revision-dept-pc-new.png)
+
 3. 点击「确定」，核对部门归属关系。
+
+![新增部门成功后查询部门信息](/images/screenshots/revision-dept-pc-saved.png)
 
 ## 二、创建人员账号
 
@@ -16,10 +20,12 @@
 
 1. 在左侧部门树选择人员归属的分公司，点击「新增」。
 2. 填写用户昵称、用户名、归属部门及初始密码；按公司要求维护手机号、岗位、邮箱等信息。
+![新增人员账号及所属部门](/images/screenshots/revision-user-pc-new.png)
+
 3. 点击「确定」完成创建。
 4. 返回用户列表，在目标部门或搜索框中定位刚创建的账号，核对昵称、部门和启用状态。
 
-![用户管理中查询新增人员](/images/screenshots/pc_user_list_after-01.png)
+![用户管理中查询新增人员](/images/screenshots/revision-user-pc-saved.png)
 
 ## 三、分配角色
 
@@ -27,7 +33,7 @@
 2. 核对用户名称和昵称，在角色下拉框选择相应岗位，例如安装队负责人。
 3. 点击「确定」保存角色分配。
 
-![用户分配角色窗口](/images/screenshots/pc_user_assign_role-01.png)
+![用户分配角色窗口](/images/screenshots/revision-user-pc-role-result.png)
 
 ## 四、用户登录与确认
 
