@@ -127,6 +127,76 @@
     });
   }
 
+  // 操作截图保留原始分辨率，点击可放大查看字段和表格。
+  var shots = Array.from(doc.querySelectorAll(".content img.shot"));
+  if (shots.length && typeof HTMLDialogElement !== "undefined") {
+    var viewer = doc.createElement("dialog");
+    viewer.className = "shot-viewer";
+    viewer.setAttribute("aria-label", "操作截图大图");
+    var bar = doc.createElement("div");
+    bar.className = "shot-viewer-bar";
+    var title = doc.createElement("span");
+    var original = doc.createElement("a");
+    original.textContent = "查看原图";
+    original.target = "_blank";
+    original.rel = "noopener";
+    var close = doc.createElement("button");
+    close.type = "button";
+    close.textContent = "关闭（Esc）";
+    var large = doc.createElement("img");
+    bar.append(title, original, close);
+    viewer.append(bar, large);
+    doc.body.appendChild(viewer);
+
+    var previous = null;
+    close.addEventListener("click", function () { viewer.close(); });
+    viewer.addEventListener("click", function (e) {
+      if (e.target === viewer) viewer.close();
+    });
+    viewer.addEventListener("close", function () {
+      large.removeAttribute("src");
+      if (previous) previous.focus();
+    });
+
+    shots.forEach(function (img) {
+      var figure = doc.createElement("figure");
+      figure.className = "doc-shot";
+      var button = doc.createElement("button");
+      button.type = "button";
+      button.className = "shot-button";
+      var description = img.alt || "操作截图";
+      button.setAttribute("aria-label", "放大截图：" + description);
+      var caption = doc.createElement("figcaption");
+      caption.textContent = description + " · 点击放大";
+      img.loading = "lazy";
+      img.decoding = "async";
+      function size() {
+        if (img.naturalHeight > img.naturalWidth * 1.15) {
+          figure.classList.add("doc-shot-mobile");
+        }
+      }
+      if (img.complete) size();
+      img.addEventListener("load", size);
+      var parent = img.parentNode;
+      if (parent.tagName === "P" && parent.childNodes.length === 1) {
+        parent.replaceWith(figure);
+      } else {
+        parent.insertBefore(figure, img);
+      }
+      button.appendChild(img);
+      figure.append(button, caption);
+      button.addEventListener("click", function () {
+        previous = button;
+        large.src = img.currentSrc || img.src;
+        large.alt = description;
+        original.href = large.src;
+        title.textContent = description;
+        viewer.showModal();
+        close.focus();
+      });
+    });
+  }
+
   var indexScript = doc.createElement("script");
   indexScript.src = relAsset("search-index.js");
   indexScript.onload = function () { if (input && maskSearch && maskSearch.classList.contains("open")) renderSearch(input.value); };
