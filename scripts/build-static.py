@@ -11,58 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MD_ROOT = ROOT / "markdown"
 OUT_ROOT = ROOT
 
-NAV_GROUPS = [
-    ("开始", [
-        ("总体说明", "start/overview.html"),
-        ("快速上手", "start/quick-start.html"),
-        ("登录与两端", "start/login.html"),
-        ("角色与权限", "start/roles.html"),
-        ("给分公司新增人员", "start/add-branch-user.html"),
-    ]),
-    ("业主与商机", [
-        ("业主管理", "owner/owner.html"),
-        ("商机初勘", "owner/opportunity.html"),
-    ]),
-    ("勘察与签约", [
-        ("电站勘察", "survey/survey.html"),
-        ("业主补贴", "survey/subsidy.html"),
-        ("合同签约", "survey/contract.html"),
-        ("备案登记", "survey/filing.html"),
-    ]),
-    ("设计与开工准备", [
-        ("电站设计", "design/design.html"),
-        ("电站建档", "design/archive.html"),
-        ("电站备货", "design/stock.html"),
-    ]),
-    ("安装施工", [
-        ("派工与安全打卡", "install/dispatch.html"),
-        ("工程领料", "install/pick.html"),
-        ("施工复核", "install/review.html"),
-        ("支架报装", "install/bracket.html"),
-        ("电气报装", "install/electric.html"),
-        ("电表安装", "install/meter.html"),
-        ("完工自检", "install/selfcheck.html"),
-    ]),
-    ("产权与消缺", [
-        ("产权证明", "property/property.html"),
-        ("消缺工单", "property/defect.html"),
-    ]),
-    ("审核与工单", [
-        ("审核中心", "audit/audit.html"),
-        ("工单中心", "audit/workorder.html"),
-    ]),
-    ("系统设置", [
-        ("审批设置", "settings/approval.html"),
-        ("现场端品牌", "settings/brand.html"),
-        ("组织与安装队", "settings/org.html"),
-    ]),
-    ("附录", [
-        ("常见提示", "appendix/tips.html"),
-        ("业务下拉项说明", "appendix/dropdowns.html"),
-        ("当前未开放的能力", "appendix/not-open.html"),
-        ("电站查询（简要）", "appendix/station.html"),
-    ]),
-]
+NAV_GROUPS = [('开始与岗位准备', [('总体说明', 'start/overview.html'), ('快速上手', 'start/quick-start.html'), ('登录与两端', 'start/login.html'), ('角色与权限', 'start/roles.html'), ('给分公司新增人员', 'start/add-branch-user.html')]), ('01 业主与商机', [('业主管理', 'owner/owner.html'), ('商机初勘', 'owner/opportunity.html')]), ('02 勘察、补贴和签约', [('电站勘察', 'survey/survey.html'), ('业主补贴', 'survey/subsidy.html'), ('备案登记', 'survey/filing.html'), ('电站签约', 'survey/contract.html'), ('电站设计', 'design/design.html')]), ('03 建档及施工准备', [('电站建档', 'design/archive.html'), ('电站备货', 'design/stock.html'), ('安装队派工', 'install/dispatch.html'), ('工程领料', 'install/pick.html')]), ('04 施工与报装', [('施工复核', 'install/review.html'), ('安全打卡', 'install/safety.html'), ('支架报装', 'install/bracket.html'), ('电气报装', 'install/electric.html'), ('完工自检', 'install/selfcheck.html')]), ('05 装表与并网', [('电表安装', 'install/meter.html'), ('并网登记', 'install/grid.html')]), ('业务旁路与异常处理', [('产权证明', 'property/property.html'), ('消缺工单', 'property/defect.html'), ('电站变更', 'property/change.html'), ('电站暂停与恢复', 'property/pause.html')]), ('审核与日常工作', [('审核中心', 'audit/audit.html'), ('工单中心', 'audit/workorder.html'), ('电站查询', 'appendix/station.html'), ('渠道商统计', 'appendix/channel.html')]), ('系统管理', [('审批设置', 'settings/approval.html'), ('现场端品牌', 'settings/brand.html'), ('组织与安装队', 'settings/org.html'), ('定位服务配置', 'settings/location.html'), ('表单必填配置', 'settings/form-required.html'), ('业务字典', 'settings/business-dict.html'), ('现场端首页轮播', 'settings/banner.html')]), ('附录', [('常见提示', 'appendix/tips.html'), ('业务下拉项说明', 'appendix/dropdowns.html'), ('能力边界', 'appendix/not-open.html')])]
 
 FLAT_PAGES: list[tuple[str, str]] = []
 for _, items in NAV_GROUPS:
@@ -70,65 +19,7 @@ for _, items in NAV_GROUPS:
 
 MD_BY_OUT = {out: MD_ROOT / out.replace(".html", ".md") for _, out in FLAT_PAGES}
 
-FLOW_SVG = '''<div class="flow" role="img" aria-label="主流程：从商机初勘到电表安装">
-<svg viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c45c26"/>
-    </marker>
-  </defs>
-  <style>
-    .n { fill:#fff; stroke:#c45c26; stroke-width:1.4; rx:6; }
-    .t { fill:#213547; font-size:13px; text-anchor:middle; dominant-baseline:middle; }
-    .e { stroke:#c45c26; stroke-width:1.5; fill:none; marker-end:url(#arr); }
-  </style>
-  <rect class="n" x="40" y="16" width="120" height="36" rx="6"/>
-  <text class="t" x="100" y="35">商机初勘</text>
-  <rect class="n" x="240" y="16" width="120" height="36" rx="6"/>
-  <text class="t" x="300" y="35">电站勘察</text>
-  <rect class="n" x="160" y="96" width="120" height="36" rx="6"/>
-  <text class="t" x="220" y="115">业主补贴</text>
-  <rect class="n" x="360" y="96" width="120" height="36" rx="6"/>
-  <text class="t" x="420" y="115">合同签约</text>
-  <rect class="n" x="160" y="176" width="120" height="36" rx="6"/>
-  <text class="t" x="220" y="195">备案登记</text>
-  <rect class="n" x="360" y="176" width="120" height="36" rx="6"/>
-  <text class="t" x="420" y="195">电站设计</text>
-  <rect class="n" x="260" y="256" width="120" height="36" rx="6"/>
-  <text class="t" x="320" y="275">电站建档</text>
-  <rect class="n" x="160" y="336" width="120" height="36" rx="6"/>
-  <text class="t" x="220" y="355">电站备货</text>
-  <rect class="n" x="360" y="336" width="120" height="36" rx="6"/>
-  <text class="t" x="420" y="355">安装队派工</text>
-  <rect class="n" x="160" y="416" width="120" height="36" rx="6"/>
-  <text class="t" x="220" y="435">工程领料</text>
-  <rect class="n" x="360" y="416" width="120" height="36" rx="6"/>
-  <text class="t" x="420" y="435">施工复核</text>
-  <rect class="n" x="40" y="476" width="120" height="36" rx="6"/>
-  <text class="t" x="100" y="495">支架报装</text>
-  <rect class="n" x="240" y="476" width="120" height="36" rx="6"/>
-  <text class="t" x="300" y="495">电气报装</text>
-  <rect class="n" x="500" y="476" width="120" height="36" rx="6"/>
-  <text class="t" x="560" y="495">电表安装</text>
-  <path class="e" d="M160 34 H236"/>
-  <path class="e" d="M300 52 V80 H220 V94"/>
-  <path class="e" d="M300 52 V80 H420 V94"/>
-  <path class="e" d="M220 132 V174"/>
-  <path class="e" d="M420 132 V174"/>
-  <path class="e" d="M220 212 V236 H320 V254"/>
-  <path class="e" d="M420 212 V236 H320"/>
-  <path class="e" d="M320 292 V314 H220 V334"/>
-  <path class="e" d="M320 292 V314 H420 V334"/>
-  <path class="e" d="M220 372 V414"/>
-  <path class="e" d="M420 372 V414"/>
-  <path class="e" d="M220 452 V466 H100 V476"/>
-  <path class="e" d="M220 452 V466 H300 V476"/>
-  <path class="e" d="M420 452 V466 H300"/>
-  <path class="e" d="M420 452 V466 H560 V476"/>
-  <path class="e" d="M160 494 H236"/>
-  <path class="e" d="M360 494 H496"/>
-</svg>
-</div>'''
+FLOW_SVG = '''<div class="flow" role="img" aria-label="电站主流程：实线表示开启条件，虚线表示额外提交限制"><svg viewBox="0 0 760 715" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"><defs><marker id="open-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#c45c26"/></marker><marker id="restrict-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#3972ae"/></marker></defs><style>.n{fill:#fff;stroke:#c45c26;stroke-width:1.5}.t{fill:#213547;font-size:15px;text-anchor:middle;dominant-baseline:middle}.e{stroke:#c45c26;stroke-width:1.7;fill:none;marker-end:url(#open-arrow)}.r{stroke:#3972ae;stroke-width:1.8;stroke-dasharray:5 4;fill:none;marker-end:url(#restrict-arrow)}</style><path class="e" d="M320 44V60H320V74"/><path class="e" d="M320 111V128H160V142"/><path class="e" d="M320 111V128H480V142"/><path class="e" d="M160 179V195H160V209"/><path class="e" d="M480 179V195H480V209"/><path class="e" d="M160 246V262H320V276"/><path class="e" d="M480 246V262H320V276"/><path class="e" d="M320 313V330H160V344"/><path class="e" d="M320 313V330H480V344"/><path class="e" d="M160 381V397H160V411"/><path class="e" d="M480 381V397H480V411"/><path class="e" d="M480 448V484H160V517"/><path class="e" d="M480 448V484H480V517"/><path class="e" d="M160 554V608H160V627"/><path class="e" d="M480 554V583H160V627"/><path class="e" d="M160 554V608H480V627"/><path class="e" d="M480 554V583H480V627"/><path class="r" d="M420 365H362V396H160V411"/><path class="r" d="M160 448V517"/><path class="r" d="M215 431H290V495H480V517"/><rect class="n" x="254" y="10" rx="8" width="132" height="34"/><text class="t" x="320" y="29">商机初勘</text><rect class="n" x="254" y="77" rx="8" width="132" height="34"/><text class="t" x="320" y="96">电站勘察</text><rect class="n" x="94" y="145" rx="8" width="132" height="34"/><text class="t" x="160" y="164">业主补贴</text><rect class="n" x="414" y="145" rx="8" width="132" height="34"/><text class="t" x="480" y="164">电站签约</text><rect class="n" x="94" y="212" rx="8" width="132" height="34"/><text class="t" x="160" y="231">备案登记</text><rect class="n" x="414" y="212" rx="8" width="132" height="34"/><text class="t" x="480" y="231">电站设计</text><rect class="n" x="254" y="279" rx="8" width="132" height="34"/><text class="t" x="320" y="298">电站建档</text><rect class="n" x="94" y="347" rx="8" width="132" height="34"/><text class="t" x="160" y="366">电站备货</text><rect class="n" x="414" y="347" rx="8" width="132" height="34"/><text class="t" x="480" y="366">安装队派工</text><rect class="n" x="94" y="414" rx="8" width="132" height="34"/><text class="t" x="160" y="433">工程领料</text><rect class="n" x="414" y="414" rx="8" width="132" height="34"/><text class="t" x="480" y="433">施工复核</text><rect class="n" x="94" y="520" rx="8" width="132" height="34"/><text class="t" x="160" y="539">支架报装</text><rect class="n" x="414" y="520" rx="8" width="132" height="34"/><text class="t" x="480" y="539">电气报装</text><rect class="n" x="94" y="630" rx="8" width="132" height="34"/><text class="t" x="160" y="649">电表安装</text><rect class="n" x="414" y="630" rx="8" width="132" height="34"/><text class="t" x="480" y="649">并网登记</text><path class="e" d="M30 690H90"/><text x="100" y="695" font-size="14">开启条件</text><path class="r" d="M230 690H290"/><text x="300" y="695" font-size="14">额外限制提交（备案同样限制备货、派工）</text></svg></div>'''
 
 
 def esc(text: str) -> str:
@@ -406,11 +297,11 @@ def sidebar_html(page: str) -> str:
             cls = ' class="active"' if href == page else ""
             lis.append(f'<a href="{esc(rel_to(page, href))}"{cls}>{esc(title)}</a>')
         # 开始 / 业主与商机 default open if nothing in group is current? keep current group + 开始 + 业主
-        if group in ("开始", "业主与商机") and not open_cls:
+        if group in ("开始与岗位准备", "01 业主与商机") and not open_cls:
             # keep 开始 open on home; otherwise only current
-            if page in ("index.html", "404.html") or group == "开始" and page.startswith("start/"):
+            if page in ("index.html", "404.html") or group == "开始与岗位准备" and page.startswith("start/"):
                 open_cls = " open"
-            if page == "index.html" and group in ("开始", "业主与商机"):
+            if page == "index.html" and group in ("开始与岗位准备", "01 业主与商机"):
                 open_cls = " open"
         chunks.append(
             f'<div class="sidebar-group{open_cls}">'
@@ -504,7 +395,7 @@ def home_body(page: str) -> str:
 <section class="home-hero">
   <div>
     <h1>国华光伏建设管理系统<br>使用说明</h1>
-    <p class="lead">户用分布式光伏从线索、勘察、签约到施工、装表的操作手册。电脑端适合审核、查询和集中办理，现场端适合登记、定位、拍照和提交。两端共用同一套账号和数据。</p>
+    <p class="lead">户用分布式光伏从业主与线索到施工、装表、并网的业务手册（待实际截图复核草稿）。电脑端适合审核、查询和集中办理，现场端适合登记、定位、拍照和提交。两端共用同一套账号和数据。</p>
     <div class="home-actions">
       <a class="btn btn-brand" href="{esc(rel_to(page, 'start/overview.html'))}">总体说明</a>
       <a class="btn btn-alt" href="{esc(rel_to(page, 'start/login.html'))}">登录与两端</a>
